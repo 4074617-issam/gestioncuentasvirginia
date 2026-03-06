@@ -2,24 +2,48 @@ package gestioncuentas;
 
 public class Cuenta {
 
-    public String titular;
-    public double saldo;
+    public Cuenta(String titular) {
+        this.titular = titular;
+    }
+
+    private String titular;
+    private double saldo;
 
     public Cuenta() {
-        saldo = 0;
+        setSaldo(0);
     }
 
     public void mostrarDatos() {
-        System.out.println("Titular: " + titular);
-        System.out.println("Saldo: " + saldo);
+        System.out.println("Titular: " + getTitular());
+        System.out.println("Saldo: " + getSaldo());
     }
 
     public boolean retirarConControl(double cantidad) {
-        if (cantidad <= saldo) {
-            saldo -= cantidad;
+        return extracted(cantidad);
+    }
+
+    private boolean extracted(double cantidad) {
+        if (cantidad <= getSaldo()) {
+            setSaldo(getSaldo() - cantidad);
             return true;
         } else {
             return false;
         }
+    }
+
+    public String getTitular() {
+        return titular;
+    }
+
+    public void setTitular(String titular) {
+        this.titular = titular;
+    }
+
+    public double getSaldo() {
+        return saldo;
+    }
+
+    public void setSaldo(double saldo) {
+        this.saldo = saldo;
     }
 }
