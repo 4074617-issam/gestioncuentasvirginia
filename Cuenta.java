@@ -1,5 +1,10 @@
 package gestioncuentas;
 
+/**
+ * Clase que representa una cuenta bancaria.
+ * @author ISSAM
+ * @version 1.0
+ */
 public class Cuenta {
 
     public Cuenta(String titular) {
@@ -13,6 +18,10 @@ public class Cuenta {
         setSaldo(0);
     }
 
+    /**
+     * Muestra los datos de la cuenta.
+     * @param saldo
+     */
     public void mostrarDatos() {
         System.out.println("Titular: " + getTitular());
         System.out.println("Saldo: " + getSaldo());
